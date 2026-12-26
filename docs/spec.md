@@ -75,7 +75,7 @@ flowchart LR
 | Symbol | Type | Semantics |
 | :--- | :--- | :--- |
 | `records` | `Array<[lineName: string, bigBrotherId: number \| null, isFounder: boolean, realName: string]>` | Positional member table indexed `0..N-1` (currently `N = 621`). |
-| `campuses` | `string[]` | Ordered campus names (`0`: Northern Illinois, `1`: UIC, `2`: Mizzou, `3`: Illinois Urbana-Champaign, `4`: Purdue, `5`: Northwestern). |
+| `campuses` | `string[]` | Ordered campus names (`0`: Northern Illinois, `1`: UIC, `2`: Mizzou, `3`: Illinois Urbana-Champaign, `4`: Purdue, `5`: Northwestern, `6`: Arkansas). |
 | `schoolIds` | `number[]` | Parallel array mapping member `id` → index in `campuses`. |
 | `crossings` | `Array<[semester: string, cohort: string]>` | Parallel array mapping member `id` → `["Spring\|Fall\|Winter\|Summer YYYY", "<Class Name>"]`. |
 | `memberAliases` | `Record<string, string[]>` | Alternate searchable names keyed by exact `record[3]` (legal name). |
@@ -147,7 +147,7 @@ flowchart LR
   - Truncated nodes display a `+N` badge (`.more-badge`) with total hidden descendant count and tooltip text (`"N more below. Click to open."`).
   - *Hardening Requirement (`CR-01`, `CR-02`):* `depthOf` MUST be initialized for children of `OVERVIEW`/`UNRESOLVED`, and `ancestry` nodes MUST never be pruned when `full === true`.
 - **D3 Rendering & Controls:**
-  - Card size: `206 × 104 px` with left school color stripe (`s0..s5`), truncated line name (`19` chars, or `10` chars when `+N` badge is shown), real name (`25` chars), campus, semester, and cohort (`25` chars).
+  - Card size: `206 × 104 px` with left school color stripe (`s0..s6`), truncated line name (`19` chars, or `10` chars when `+N` badge is shown), real name (`25` chars), campus, semester, and cohort (`25` chars).
   - Edges: Solid same-school links, dashed cross-school links (`.cross-school`) with target campus label, red highlighted ancestry links (`.ancestry`).
   - Zoom: `scaleExtent([0.002, 3])`, Zoom In (`×1.25`), Zoom Out (`×0.8`), Fit Diagram, and live percentage `<output id="zoom">`. Phone `fit()` clamps readable trees (`fitted >= 0.25`) to at least `0.72` scale anchored near the root.
   - Keyboard: `Enter`/`Space` on focused SVG node selects it; `Arrow` keys on `#canvas` pan by `48 / scale` units; `Escape` closes `#viewControls` popover or clears `#matches`.
