@@ -9,12 +9,12 @@
 ## 1. Product Overview
 
 ### 1.1 Purpose
-`kpib-lineage` is a static, client-side web application for exploring the fraternal lineage of **Kappa Pi Beta Fraternity, Inc.** (founded March 16, 2000 at Northern Illinois University). Based on the *Kappa Pi Beta Master Binder*, it allows brothers and alumni to trace **Big Brother** and **Class Dad** relationships across 6 campuses and back to the fraternity's 6 founders.
+`kpib-lineage` is a static, client-side web application for exploring the fraternal lineage of **Kappa Pi Beta Fraternity, Inc.** (founded March 16, 2000 at Northern Illinois University). Based on the *Kappa Pi Beta Master Binder*, it allows brothers and alumni to trace **Big Brother** and **Class Dad** relationships across 7 campuses and back to the fraternity's 6 founders.
 
 ### 1.2 Target Users & Core Jobs-to-be-Done
 1. **Quick Member Lookup:** Search any brother by legal name, line name, or alias (accent- and punctuation-insensitive) and jump straight to their position in the lineage tree.
 2. **Branch & Ancestry Visualization:** Inspect a brother's upstream chain back to their founder, cross-school transitions, and downstream littles/kids in an interactive pan/zoom tree or structured Generations list.
-3. **Roster Exploration & Filtering:** Browse, filter by school, and sort the complete 618-member roster by crossing semester, member name, school, Big Brother, kid count, class dad, campus lineage head, or founder.
+3. **Roster Exploration & Filtering:** Browse, filter by school, and sort the complete 621-member roster by crossing semester, member name, school, Big Brother, kid count, class dad, campus lineage head, or founder.
 
 ### 1.3 Privacy & Deployment Constraints
 - **Static Hosting:** Pure HTML/CSS/JS with `.nojekyll` for GitHub Pages deployment; zero server runtime or build step required at serve time.
@@ -58,7 +58,7 @@ flowchart LR
 | `index.html` | Landing page, hero live search combobox, founder branch entry cards, reading guide, motion/parallax setup |
 | `tree.html` | Interactive D3 pan/zoom tree, Generations list view, Connections `<dialog>`, dual Big Brother / Class Dad modes |
 | `table.html` | Searchable, school-filterable, 8-column sortable member table with `sessionStorage` view persistence |
-| `lineage-data.js` | 618 member records, 6 campus names, parallel `schoolIds` and `crossings` arrays, `memberAliases`, query normalization & matching |
+| `lineage-data.js` | 621 member records, 7 campus names, parallel `schoolIds` and `crossings` arrays, `memberAliases`, query normalization & matching |
 | `class-dads.js` | Per-campus `"Semester|Cohort"` → class dad name arrays and `classDadAliases` display-name normalizations |
 | `relationships.js` | Derives `kidsByMember`, `dadsByMember`, `memberIdsByName`, `classDadIdsByMember`, and `classDadByMember` |
 | `icons.js` | 24×24 SVG stroke icon registry (`kpibIcon(name)`) and automatic `[data-icon]` DOM hydration |
@@ -74,7 +74,7 @@ flowchart LR
 ### 3.1 Current Data Schema
 | Symbol | Type | Semantics |
 | :--- | :--- | :--- |
-| `records` | `Array<[lineName: string, bigBrotherId: number \| null, isFounder: boolean, realName: string]>` | Positional member table indexed `0..N-1` (currently `N = 618`). |
+| `records` | `Array<[lineName: string, bigBrotherId: number \| null, isFounder: boolean, realName: string]>` | Positional member table indexed `0..N-1` (currently `N = 621`). |
 | `campuses` | `string[]` | Ordered campus names (`0`: Northern Illinois, `1`: UIC, `2`: Mizzou, `3`: Illinois Urbana-Champaign, `4`: Purdue, `5`: Northwestern). |
 | `schoolIds` | `number[]` | Parallel array mapping member `id` → index in `campuses`. |
 | `crossings` | `Array<[semester: string, cohort: string]>` | Parallel array mapping member `id` → `["Spring\|Fall\|Winter\|Summer YYYY", "<Class Name>"]`. |
@@ -160,7 +160,7 @@ flowchart LR
 ### 4.4 Member Table (`table.html`)
 - **Search & Filtering:**
   - Live text input `#query` matching via `normalizeMemberQuery` + `matchesMember`.
-  - School filter buttons (`All schools` + 6 campus short labels with school color dots and full campus `aria-label`), mutually exclusive via `aria-pressed`.
+  - School filter buttons (`All schools` + 7 campus short labels with school color dots and full campus `aria-label`), mutually exclusive via `aria-pressed`.
   - Mobile (`<=700px`): Collapses school chips and `#mobileSort` behind `#filterToggle` with live active-filter badge `#filterCount`.
 - **Sorting (`applySort`, `compareMembers`):**
   - Default: `crossing` ascending (`semesterKey` = `year * 4 + semesterOrder[term]`, secondary sort by cohort name, final tie-breaker by member legal name via `Intl.Collator(undefined, { sensitivity: 'base', numeric: true })`).

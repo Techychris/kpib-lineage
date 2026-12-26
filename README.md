@@ -1,6 +1,6 @@
 # Kappa Pi Beta Lineage (`kpib-lineage`)
 
-Interactive static web app for exploring the Big Brother and Class Dad lineage of **Kappa Pi Beta Fraternity, Inc.** (founded March 16, 2000 at Northern Illinois University) across 618 brothers, 6 campuses, and 6 founder branches.
+Interactive static web app for exploring the Big Brother and Class Dad lineage of **Kappa Pi Beta Fraternity, Inc.** (founded March 16, 2000 at Northern Illinois University) across 621 brothers, 7 campuses, and 6 founder branches.
 
 ## Pages & Architecture
 
